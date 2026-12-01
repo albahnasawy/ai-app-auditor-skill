@@ -1,5 +1,5 @@
 name: "ai-app-auditor"
-title: "مدقق تطبيقات مولدة بالذكاء الاصطناعي"
-description: "مدقق مستقل لتطبيقات ومواقع مولدة بالذكاء الاصطناعي لغير المبرمجين يكشف التشغيل الحقيقي والأمان وحفظ البيانات قبل النشر. | An independent auditor for AI-generated apps and websites, for non-coders, that checks real functionality, security and data saving before publishing."
+title: "VeriVibe — مدقق تطبيقات الذكاء الاصطناعي"
+description: "VeriVibe: مدقق مستقل لتطبيقات ومواقع مولدة بالذكاء الاصطناعي لغير المبرمجين يكشف التشغيل الحقيقي والأمان وحفظ البيانات قبل النشر. | VeriVibe: An independent auditor for AI-generated apps and websites that checks real functionality, security, and data persistence before publishing."
 category: "Work and knowledge"
 include_in_prompt: true

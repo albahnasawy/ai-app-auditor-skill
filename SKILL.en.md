@@ -1,4 +1,4 @@
-# AI-Generated Apps Auditor
+# VeriVibe — AI-Generated Apps Auditor
 
 ## Before you start
 
