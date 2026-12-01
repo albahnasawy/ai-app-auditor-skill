@@ -3,6 +3,7 @@
   <h1>VeriVibe Skill — مدقق تطبيقات الذكاء الاصطناعي</h1>
   <p>
     <strong>Agent Skill for Auditing AI-Generated Apps & Websites</strong><br/>
+    <a href="https://verivibe-ai.vercel.app/"><strong>Live Web App</strong></a> &bull;
     <a href="./SKILL.md">SKILL.md (العربية)</a> &bull;
     <a href="./SKILL.en.md">SKILL.en.md (English)</a> &bull;
     <a href="https://github.com/albahnasawy/ai-app-auditor">VeriVibe Web &amp; Windows 11 Desktop Repo</a>
@@ -18,7 +19,8 @@
 **VeriVibe** هو مدقق مستقل لتطبيقات ومواقع مولّدة بالذكاء الاصطناعي. هذا المستودع يحتوي على ملفات الـ **Skill** التي يقرأها وكيل البرمجة (مثل **Claude Code** أو **Codex** أو **Antigravity**)، فيفحص التطبيق فحصاً حقيقياً قبل النشر، ويكتب تقريراً بالعربي البسيط: ما الذي يعمل فعلاً، وما الذي شكله يعمل فقط، وكيف يتصلح مع برومبت إصلاح جاهز.
 
 ### العلاقة مع تطبيق الويب وسطح المكتب
-- **تطبيق الويب وسطح المكتب (Windows 11 Frameless):** متاحان في المستودع الرئيسي 👉 **[albahnasawy/ai-app-auditor](https://github.com/albahnasawy/ai-app-auditor)**
+- **نسخة الويب الحيّة:** 👉 **[verivibe-ai.vercel.app](https://verivibe-ai.vercel.app/)**
+- **مستودع تطبيق الويب وسطح المكتب (Windows 11 Frameless):** 👉 **[albahnasawy/ai-app-auditor](https://github.com/albahnasawy/ai-app-auditor)**
 - **هذه الـ Skill:** تكمل عمل التطبيقين داخل وكيل البرمجة عبر تنفيذ الفحوصات المتقدمة الخمسة التي تتطلب تيرمينال ومتصفحاً حقيقياً:
   1. تجربة هجوم حقيقية من التيرمينال بـ `curl` وPlaywright دون قيود CORS.
   2. قراءة مشاريع GitHub الخاصة بعد صلاحية صريحة مكتوبة وتوكن من متغير بيئة فقط.
@@ -44,7 +46,7 @@
 
 ### What is VeriVibe Skill?
 
-**VeriVibe** is an independent auditor for AI-generated apps and websites designed for non-coders and builders. While the companion **Web & Windows 11 Desktop apps** live in **[albahnasawy/ai-app-auditor](https://github.com/albahnasawy/ai-app-auditor)**, this standalone Skill equips coding agents (Claude Code, Codex, Antigravity) to perform deep terminal, browser, and line-by-line code audits:
+**VeriVibe** is an independent auditor for AI-generated apps and websites designed for non-coders and builders. Use the live web edition at **[verivibe-ai.vercel.app](https://verivibe-ai.vercel.app/)** or inspect the **Web & Windows 11 Desktop source** in **[albahnasawy/ai-app-auditor](https://github.com/albahnasawy/ai-app-auditor)**. This standalone Skill equips coding agents (Claude Code, Codex, Antigravity) to perform deep terminal, browser, and line-by-line code audits:
 
 1. Real unauthenticated API and admin route probing from the terminal (`curl`) without CORS limits.
 2. Private GitHub repository auditing (only with explicit written permission and env-var tokens).
