@@ -1,11 +1,13 @@
 <div align="center">
-  <img src="./assets/logo.svg" alt="VeriVibe Logo" width="88" height="88" />
-  <h1>VeriVibe Skill — مدقق تطبيقات الذكاء الاصطناعي</h1>
+  <img src="./assets/logo.svg" alt="VeriVibe Pro Logo" width="88" height="88" />
+  <h1>VeriVibe Pro — مدقق OWASP والأنظمة الحساسة</h1>
   <p>
-    <strong>Agent Skill for Auditing AI-Generated Apps & Websites</strong><br/>
+    <strong>OWASP Web &amp; API + Sensitive Systems Auditing Tool &amp; Agent Skill</strong><br/>
     <a href="https://verivibe-ai.vercel.app/"><strong>Live Web App</strong></a> &bull;
     <a href="./SKILL.md">SKILL.md (العربية)</a> &bull;
     <a href="./SKILL.en.md">SKILL.en.md (English)</a> &bull;
+    <a href="./references/owasp-checklist.md">OWASP Checklist</a> &bull;
+    <a href="./references/sensitive-systems-checklist.md">Sensitive Systems Guide</a> &bull;
     <a href="https://github.com/albahnasawy/ai-app-auditor">VeriVibe Web &amp; Windows 11 Desktop Repo</a>
   </p>
 </div>
@@ -14,45 +16,72 @@
 
 ## العربية
 
-### ما هي VeriVibe Skill؟
+### ما هي VeriVibe Pro؟
 
-**VeriVibe** هو مدقق مستقل لتطبيقات ومواقع مولّدة بالذكاء الاصطناعي. هذا المستودع يحتوي على ملفات الـ **Skill** التي يقرأها وكيل البرمجة (مثل **Claude Code** أو **Codex** أو **Antigravity**)، فيفحص التطبيق فحصاً حقيقياً قبل النشر، ويكتب تقريراً بالعربي البسيط: ما الذي يعمل فعلاً، وما الذي شكله يعمل فقط، وكيف يتصلح مع برومبت إصلاح جاهز.
+**VeriVibe Pro** هي أداة ومهارة تدقيق أمني وتشغيلي متكاملة لوكلاء البرمجة (**Antigravity**، **Claude Code**، **Codex**)، مطوّرة وفق معايير **OWASP Web & API Top 10** ومخصصة للمشاريع العادية والمشاريع الحساسة (المدفوعات، البيانات المالية والحكومية، الصلاحيات المعقدة وتعدد المستأجرين).
 
-### العلاقة مع تطبيق الويب وسطح المكتب
-- **نسخة الويب الحيّة:** 👉 **[verivibe-ai.vercel.app](https://verivibe-ai.vercel.app/)**
-- **مستودع تطبيق الويب وسطح المكتب (Windows 11 Frameless):** 👉 **[albahnasawy/ai-app-auditor](https://github.com/albahnasawy/ai-app-auditor)**
-- **هذه الـ Skill:** تكمل عمل التطبيقين داخل وكيل البرمجة عبر تنفيذ الفحوصات المتقدمة الخمسة التي تتطلب تيرمينال ومتصفحاً حقيقياً:
-  1. تجربة هجوم حقيقية من التيرمينال بـ `curl` وPlaywright دون قيود CORS.
-  2. قراءة مشاريع GitHub الخاصة بعد صلاحية صريحة مكتوبة وتوكن من متغير بيئة فقط.
-  3. التحقق الحي أن البيانات تُحفظ فعلاً عبر متصفح Playwright Firefox على شاشة 390 بكسل.
-  4. مراجعة كود كاملة سطر بسطر وتتبع تدفق البيانات وسياسات الصفوف (RLS).
-  5. إعادة الفحص بعد كل إصلاح وحساب نسبة الجاهزية من جديد بالأدلة.
+> **الشفافية والحدود الهندسية:** تمثل هذه الأداة **خط دفاع أول قوياً** قبل النشر، وتتحقق أيضاً من وجود الاختبارات الآلية. في الأنظمة الإنتاجية الحساسة والمنظّمة (المدفوعات، القطاع المالي/الحكومي)، لا تغني وحدها عن اختبارات الوحدة والتكامل والـ E2E الشاملة ولا عن اختبار اختراق ومراجعة امتثال خارجية مستقلة (External Pentest / PCI-DSS / ISO).
 
-### المحاور الستة
-1. **التشغيل الحقيقي**
-2. **الأمان**
-3. **حفظ البيانات**
-4. **الهوية والتصميم**
-5. **الموبايل والعربي RTL (390px)**
-6. **الصيانة**
+### محتويات المستودع
+- [`SKILL.md`](./SKILL.md) — المنهجية الكاملة بالعربية (متوافقة مع Antigravity YAML Frontmatter).
+- [`SKILL.en.md`](./SKILL.en.md) — النسخة الإنجليزية الكاملة.
+- [`scripts/static_audit.py`](./scripts/static_audit.py) — أداة فحص استاتيكي آلية (Python 3 بدون اعتماديات خارجية) تفحص الأسرار المكشوفة (مع حجبها تلقائياً)، حقن XSS/SQL/Command، إعدادات TLS/CORS، تخزين التوكنات، سياسات Supabase RLS، مؤشرات Webhooks والدفع، وجرد الاختبارات الآلية.
+- [`references/owasp-checklist.md`](./references/owasp-checklist.md) — مرجع OWASP Web & API Top 10 وRLS وضوابط الفحص الحي الآمن.
+- [`references/sensitive-systems-checklist.md`](./references/sensitive-systems-checklist.md) — دليل تدقيق المدفوعات، البيانات المالية/الحكومية (PII)، الصلاحيات المعقدة (RBAC/ABAC/Multi-Tenancy)، والاختبارات الآلية.
+- [`skill.yaml`](./skill.yaml) — بيانات تعريف المهارة.
 
-### طريقة التثبيت والاستخدام
-1. انسخ ملفات هذا المستودع (`SKILL.md`، `SKILL.en.md`، `skill.yaml`) إلى مجلد الـ skills في أداتك (مثلاً `~/.claude/skills/ai-app-auditor/` أو مجلد مهارات الوكيل الذي تستخدمه).
-2. أعط الوكيل رابط التطبيق المنشور أو مسار الريبو المحلي أو رابط GitHub، وسيبدأ الفحص فوراً بالمنهجية الصارمة.
+### المحاور السبعة للتدقيق
+1. **التشغيل الحقيقي وحفظ البيانات الحي** (اختبار فعلي وإعادة تحميل عبر المتصفح/Playwright).
+2. **الأمان الشامل وفق OWASP Web & API Top 10** (التحقق من الصلاحيات، التشفير، الحقن، الجلسات/JWT، رؤوس الأمان، SSRF، وRLS).
+3. **تدقيق المشاريع الحساسة (`High-Stakes`)** (المدفوعات والـ Webhooks وIdempotency، حماية PII والملفات، عزل المستأجرين وMaker-Checker).
+4. **الموبايل والعربي RTL (`390px`)** (قياس التمرير الأفقي وأبعاد أزرار اللمس).
+5. **الهوية والتصميم وتجربة الأخطاء** (وضوح الأخطاء دون تسريب Stack Traces).
+6. **الاختبارات الآلية وسلسلة التوريد والصيانة** (`Unit` / `Integration` / `E2E`، فحص الاعتماديات، النسخ الاحتياطي والتراجع).
+7. **إعادة الفحص الإلزامية بعد كل إصلاح** (عدم إغلاق أي نتيجة إلا بالدليل وإعادة حساب نسبة الجاهزية).
+
+### التثبيت والتشغيل
+
+#### 1. التثبيت العالمي في Antigravity
+```bash
+git clone https://github.com/albahnasawy/ai-app-auditor-skill.git ~/.gemini/config/skills/ai-app-auditor
+```
+*(وعلى Windows PowerShell: استبدل `~` بـ `$env:USERPROFILE`)*
+
+#### 2. تشغيل أداة الفحص الاستاتيكي مباشرة (اختياري)
+```bash
+python scripts/static_audit.py /path/to/your/project
+# أو بصيغة JSON:
+python scripts/static_audit.py /path/to/your/project --json
+```
+
+#### 3. الاستدعاء داخل أي مشروع
+افتح المشروع في محادثة جديدة واكتب مثلاً:
+- `شغّل مهارة ai-app-auditor كمشروع حساس على المشروع الحالي وافحص المدفوعات والصلاحيات وفق OWASP والاختبارات الآلية.`
+- `استخدم VeriVibe Pro لفحص الرابط https://example.com مع اختبار الموبايل RTL 390px.`
 
 ---
 
 ## English
 
-### What is VeriVibe Skill?
+### What is VeriVibe Pro?
 
-**VeriVibe** is an independent auditor for AI-generated apps and websites designed for non-coders and builders. Use the live web edition at **[verivibe-ai.vercel.app](https://verivibe-ai.vercel.app/)** or inspect the **Web & Windows 11 Desktop source** in **[albahnasawy/ai-app-auditor](https://github.com/albahnasawy/ai-app-auditor)**. This standalone Skill equips coding agents (Claude Code, Codex, Antigravity) to perform deep terminal, browser, and line-by-line code audits:
+**VeriVibe Pro** is an OWASP-aligned security and operational pre-launch auditing tool and agent skill for **Antigravity**, **Claude Code**, and **Codex**, built for both standard apps and **high-stakes systems** (payments, financial/government PII, and complex RBAC/multi-tenant permissions).
 
-1. Real unauthenticated API and admin route probing from the terminal (`curl`) without CORS limits.
-2. Private GitHub repository auditing (only with explicit written permission and env-var tokens).
-3. Live persistence verification in a real Firefox browser via Playwright at `390px` width.
-4. Full line-by-line security, input validation, and Supabase RLS policy review.
-5. Mandatory re-verification after every fix before closing any finding.
+> **Engineering Honesty:** VeriVibe Pro serves as a rigorous **first line of defense** before release and explicitly audits automated test coverage. For regulated production systems (payments, financial, or government platforms), it complements—rather than replaces—comprehensive Unit/Integration/E2E test suites and independent external penetration testing / compliance audits.
 
-### Installation
-Clone or copy this folder into your agent's skills directory, then provide your live URL, local repo path, or GitHub URL to start an audit.
+### Repository Structure
+- [`SKILL.md`](./SKILL.md) / [`SKILL.en.md`](./SKILL.en.md) — Core skill instructions (Arabic & English) with Antigravity YAML frontmatter.
+- [`scripts/static_audit.py`](./scripts/static_audit.py) — Zero-dependency Python 3 static pre-auditor (secrets with automatic masking, OWASP injection sinks, TLS/CORS misconfigurations, client storage flags, SQL/Supabase RLS gaps, payment/webhook tampering heuristics, and test/lockfile/CI inventory).
+- [`references/owasp-checklist.md`](./references/owasp-checklist.md) — Actionable OWASP Web & API Top 10, BaaS rules, and safe live probing guidelines.
+- [`references/sensitive-systems-checklist.md`](./references/sensitive-systems-checklist.md) — Deep-audit playbook for Payments/FinTech, Government/Financial PII, Complex RBAC/Multi-Tenancy, and Automated Testing gates.
+
+### Installation & Usage
+```bash
+git clone https://github.com/albahnasawy/ai-app-auditor-skill.git ~/.gemini/config/skills/ai-app-auditor
+```
+Run standalone static scan:
+```bash
+python ~/.gemini/config/skills/ai-app-auditor/scripts/static_audit.py /path/to/project
+```
+Or ask your coding agent in any workspace:
+- `Run ai-app-auditor (High-Stakes mode) on this project and audit payments, RBAC, OWASP Top 10, and automated test coverage.`

@@ -1,5 +1,6 @@
 name: "ai-app-auditor"
-title: "VeriVibe — مدقق تطبيقات الذكاء الاصطناعي"
-description: "VeriVibe: مدقق مستقل لتطبيقات ومواقع مولدة بالذكاء الاصطناعي لغير المبرمجين يكشف التشغيل الحقيقي والأمان وحفظ البيانات قبل النشر. | VeriVibe: An independent auditor for AI-generated apps and websites that checks real functionality, security, and data persistence before publishing."
-category: "Work and knowledge"
+title: "VeriVibe Pro — OWASP & Sensitive Systems Auditor"
+version: "2.0.0"
+description: "VeriVibe Pro: أداة ومهارة تدقيق أمني وتشغيلي شاملة وفق معايير OWASP (Web & API) متخصصة للمشاريع الحساسة (المدفوعات، البيانات المالية والحكومية، الصلاحيات المعقدة، RLS، الاختبارات الآلية، الموبايل RTL 390px) قبل النشر. | VeriVibe Pro: Comprehensive OWASP (Web & API Top 10) security and operational auditor specialized for high-stakes apps (payments, financial/government PII, complex RBAC/multi-tenancy, RLS, automated tests, and 390px RTL mobile UX)."
+category: "Security & Quality Assurance"
 include_in_prompt: true

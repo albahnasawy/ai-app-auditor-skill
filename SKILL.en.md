@@ -1,296 +1,131 @@
-# VeriVibe — AI-Generated Apps Auditor
+---
+name: ai-app-auditor
+description: >-
+  VeriVibe Pro (OWASP & Sensitive Systems Auditor): Comprehensive OWASP (Web & API Top 10) security and operational auditing tool and skill specialized for high-stakes projects (payments, financial/government PII, complex RBAC/multi-tenancy, RLS, automated tests, and 390px RTL mobile UX) before production launch.
+---
 
-## Before you start
+# VeriVibe Pro — OWASP & Sensitive Systems Pre-Launch Auditor
 
-- Write in two lines exactly what the user asked, what is in scope and what is out of scope, before any audit.
+## Scope & Honesty
 
-- Ask for the live app link or the local repo path or the GitHub link before you start, and wait for the answer if the request is unclear.
+This skill combines an **automated static pre-auditor tool** ([scripts/static_audit.py](./scripts/static_audit.py)) with a strict **OWASP Web & API Top 10** engineering and security auditing methodology, including a dedicated playbook for sensitive/high-stakes applications.
 
-- Do not mix one project with another project, and do not bring facts or decisions from another conversation unless the user asks for that explicitly.
+- **Strong First Line of Defense:** Designed to expose mock/fake functionality, client-only storage illusions, and critical OWASP and business-logic vulnerabilities backed by concrete evidence before deployment.
+- **High-Stakes Production Systems (Payments, Financial/Government PII, Complex Permissions):** This audit does **not** replace full automated test suites (Unit / Integration / E2E) or independent external penetration testing and regulatory compliance audits (e.g., PCI-DSS, ISO). Instead, it surfaces gaps in those controls and documents them explicitly.
 
-- Do not assume a server or a database or saving exists just because the interface looks complete.
+---
 
-- Do only the requested scope, name any gap you find, stop at the edge of the scope, and ask the user if they want to add extra work.
+## Pre-Flight
 
-## The six pillars
+1. **Define Scope:** State in two lines what the user asked for, what is in scope, and what is out of scope before starting.
+2. **Confirm Target:** Ask for the local repository path, live application URL, or GitHub URL if unclear.
+   - For private GitHub repositories: inspect any local clone first if available, or require explicit written user permission and read tokens from environment variables only (never print tokens in any file or report).
+3. **Classify Sensitivity Tier:**
+   - `Standard`: Informational site or general app without payments, sensitive PII, or multi-level permissions.
+   - `High-Stakes (Sensitive)`: Any project handling **payments/financial flows**, **financial, government, or sensitive PII data**, or **complex RBAC/ABAC & multi-tenancy**.
+4. **No Assumptions:** Never assume a backend, database, real persistence, or server-side authorization exists just because the UI looks complete. Never mix findings or decisions from a different project.
 
-### 1 Real operation
+---
 
-- Run the app as a real user, from first login until a full task is complete.
+## Step 1: Run the Static Pre-Auditor Tool (Mandatory for Local Codebases)
 
-- Try a full workday scenario, not one click and one example.
+When a local codebase is available, run the bundled zero-dependency Python pre-auditor first (where `<SKILL_DIR>` is the installed `ai-app-auditor` skill folder containing `./scripts/static_audit.py`):
 
-- Reload the page after every important step and record whether the work was lost or stayed.
-
-- Try edge cases such as empty input, a wrong value, and a weak connection, and record what happens.
-
-- Do not treat a nice interface as proof that the app works.
-
-### 2 Security
-
-- Call every API without logging in and record the response.
-
-- Try opening admin pages without logging in, and check whether data appears in the page without login. A login screen alone, with no data, is not a vulnerability.
-
-- Try guessing codes with a maximum of 3 failed attempts, and stop at the first response that blocks the attempt.
-
-- Check whether role checks happen on the server, not only by hiding a button in the interface.
-
-- Look for keys and secrets visible in the interface code, and record the file name and line number.
-
-### 3 Data saving
-
-- Enter real test data with a clear mark that it is a test.
-
-- Reload the page, close the app and open it again, and see whether the data is there or lost.
-
-- Check the real saving place, whether a database or Supabase or browser storage.
-
-- Record it if the saving is in the browser only, because that means the data will not appear on another device.
-
-- Do not say the data is saved until you have seen it yourself after reloading.
-
-### 4 Identity and design
-
-- Compare the colors, fonts, and logo on every page, and record any difference.
-
-- Reject a generic design that looks like every template and does not express the app owner's identity.
-
-- Make sure the app name and logo are clear on the home page and on the login screen.
-
-- Check contrast and text readability, and record any text that is hard to read.
-
-### 5 Mobile and Arabic RTL
-
-- Measure the real width on a 390 pixel screen and compare the content width with the screen width.
-
-- Record any horizontal scrolling with numbers, and do not only say that it looks fine.
-
-- Measure every touch button and record if any button is smaller than 36 pixels.
-
-- Make sure the page direction is Arabic right to left and that texts do not overlap.
-
-- Try the app from a real phone if one is available, and record what appears on the small screen.
-
-### 6 Maintenance
-
-- Read the code structure and record if a change in one place breaks another place.
-
-- Check old libraries known to have vulnerabilities, and record their names and versions.
-
-- Make sure errors appear to the user with a clear message and do not fail silently.
-
-- Make sure there is a backup and a rollback method if an update breaks the app.
-
-## The five points the static web version could not do
-
-### 1 A real attack test from the terminal
-
-- Run every attack test from the terminal or from a run script, not from a browser page.
-
-- Before calling any API, read the published public JavaScript file first to learn the required payload fields, and do not call the API with a guessed payload.
-
-- Use curl to call the APIs without logging in, and record the response code and the time.
-
-- In an app closed with an access code, the full payload may include the action field with the value verify, with the code and with deviceId. Without action or without deviceId the response is 400 MISSING_CODE, and that means a missing payload, not a wrong code. A real wrong code with a full payload returns 401 INVALID_CODE.
-
-- Try guessing codes with a maximum of 3 failed attempts, stop at the first response that blocks the attempt, and do not flood the server with requests.
-
-- Try opening admin pages directly by link, and record whether they opened or returned a login error.
-
-- Do not record an admin page that returns 200 as a vulnerability just because it opened. Check whether data or names or keys appear without login in the HTML, and if it is only a login screen with no data, record it as a sound login screen, not a vulnerability.
-
-- Test the attempt limit by sending 3 failed attempts only as a maximum for the first check, and never exceed 10 attempts in one minute.
-
-- No 429 after 3 attempts is expected, because the known limit is 10 attempts per minute. Record explicitly that the block was not fully tested if you did not reach the limit.
-
-- Use Playwright with the Firefox browser to run a full user scenario and measure 390 pixels.
-
-- Never claim that you attacked a server if you did not run the request from the terminal.
-
-```
-curl -s -o /dev/null -w "%{http_code}\n" https://your-app.example.com/api/verify-certificate
-curl -s -X POST https://your-app.example.com/api/verify-certificate -H "Content-Type: application/json" -d "{}"
-curl -s -X POST https://your-app.example.com/api/verify-access -H "Content-Type: application/json" -d "{\"action\":\"verify\",\"code\":\"TESTCODE\",\"deviceId\":\"device-001\",\"deviceInfo\":\"test\",\"activeTab\":\"demo\"}"
+```bash
+python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>"
 ```
 
-### 2 Reading private GitHub projects
+- Pass `--json` for structured JSON output.
+- The script automatically scans for: committed `.env` files, hardcoded secrets/keys (automatically masked), XSS/SQL/Command injection sinks, disabled TLS verification, permissive CORS/DEBUG flags, client-side token/role storage, missing Supabase RLS or permissive `(true)` policies, webhook/payment tampering heuristics, and automated test/lockfile/CI inventory.
+- **Do not stop at static output:** Use it as a starting map, then conduct line-by-line code review and live verification.
 
-- Ask for explicit written permission from the user before reading any private project.
+---
 
-- Read the local repo first if it exists on the device, before asking for any access token.
+## Step 2: The Seven Audit Axes
 
-- Use the access token only from an environment variable, and do not write it in the report or in the code or in any file.
+### 1. Real Operation & Live Persistence
+- Operate the app as a real user from initial login/entry through completing a full end-to-end business workflow (not a single click).
+- Enter clearly marked test data (`test` / `verivibe-test`), reload the page, close and reopen the browser, and verify whether the data actually persisted.
+- Inspect the true storage layer (database / Supabase / Firestore vs browser `localStorage`/`sessionStorage`) and flag browser-only storage explicitly.
+- Test edge cases: empty inputs, negative/invalid values, and weak/offline network conditions.
 
-- Read what is behind login from the code itself, such as session and role checks, not from the interface only.
+### 2. Comprehensive Security — OWASP Web & API Top 10
+Review and verify against [references/owasp-checklist.md](./references/owasp-checklist.md) across both source code and live endpoints:
+- **A01 Broken Access Control & API1/API5:** Server-side authorization on every endpoint, IDOR/BOLA, horizontal & vertical privilege escalation, CORS, CSRF, Path Traversal.
+- **A02 Cryptographic Failures:** Enforced HTTPS/TLS, proper password hashing (`Argon2`/`bcrypt`), zero leaked secrets in code or frontend bundles.
+- **A03 Injection:** SQLi, NoSQLi, XSS, Command Injection, Open Redirect.
+- **A04/A05 Design & Misconfiguration:** Rate limiting, trust boundaries, Security Headers (`CSP`, `HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`), debug disabled.
+- **A07 Auth & Session/JWT:** Secure cookie flags (`HttpOnly`, `Secure`, `SameSite`), JWT signature/algorithm/expiry validation, brute-force protection.
+- **A09/A10 Logging & SSRF:** Audit logs free of secrets/PII, SSRF URL allowlisting/private-IP blocking.
+- **Database & BaaS Rules:** Supabase RLS enabled without open `USING (true)` on private tables; Firestore rules enforcing ownership and field schemas.
+- **Safe Live Probing (`curl`):** Read public frontend bundles or API docs first to construct valid payloads; run non-destructive probes only; cap brute-force checks at **3 failed attempts**. Note that an empty login page returning `200 OK` without protected data is not a vulnerability.
 
-- Record it if the user refuses to give permission, stop at that point, and do not try to bypass the refusal.
+### 3. Sensitive Systems Deep Audit (Mandatory for `High-Stakes` Tier)
+Whenever payments, financial/government PII, or complex permissions are present, execute [references/sensitive-systems-checklist.md](./references/sensitive-systems-checklist.md):
+- **Payments & FinTech:** Server-only price/tax/discount calculation, cryptographic webhook signature verification on raw body + replay protection, idempotency keys and DB transactions/locks against race conditions, immutable financial ledger, and PCI-DSS hygiene (no raw PAN/CVV storage or logging).
+- **Financial, Government & Sensitive PII:** Data minimization via strict DTOs, encryption in transit and at rest (field-level for high-sensitivity IDs/accounts), read/export audit logs, private storage with short-lived signed URLs, and CSV formula injection protection.
+- **Complex RBAC/ABAC & Multi-Tenancy:** Deny-by-default middleware, deriving `tenant_id`/`org_id` strictly from verified session/token, cross-tenant & role escalation tests, Maker-Checker anti-self-approval, and server-enforced state machines.
 
-- If a 403 rate limit appears from a shared IP address without a token, try the public repo page in the browser first, or use a token from an environment variable only, and the token must not appear in any report or in the code.
+### 4. Mobile & RTL (`390px`)
+- Measure real viewport rendering at `390px` width in a real browser / Playwright and verify zero horizontal overflow (`scrollWidth <= clientWidth`).
+- Measure interactive touch targets and flag any control smaller than `36px` (recommended `44px`).
+- Verify `dir="rtl"`, text wrapping/overlap, numeric alignment, and visual contrast.
 
-- If no token is available, record the limit honestly and do not claim a check that did not happen.
+### 5. Identity, UX & Error Handling
+- Consistent branding, colors, typography, app name, and logo across all pages including auth screens.
+- Clear user-facing error messages on failure without silent failures and without leaking stack traces or internal DB details.
 
-### 3 Verifying that data really saves
+### 6. Automated Testing, Supply Chain & Maintainability
+- Verify presence and execution of Unit, Integration, and E2E tests (`npm test`, `pytest`, `playwright`) and report exact pass/fail counts (or flag missing critical test coverage as an open finding in sensitive projects).
+- Check dependency security (`npm audit` / `pip-audit`, lockfiles) and verify backup & rollback readiness.
 
-- A live saving test happens only in a real browser, using Playwright with the Firefox browser on a 390 pixel screen, because a terminal-only agent cannot enter data and reload.
+### 7. Mandatory Re-Verification After Every Fix
+- **Never close a finding** until re-running the exact test that exposed it and recording the new timestamp and concrete evidence.
+- Recalculate the readiness score after each fix batch; never copy an old score.
 
-- Run the browser, enter real test data with a clear mark that it is a test, then reload the page, then close the browser and open it again, and make sure the data exists.
+---
 
-- Check the database table or Supabase directly and make sure the new record exists there.
+## Strict Rules
 
-- Check the browser storage and record if the data lives there only.
+1. **Zero Fabrication:** Every finding must come from a live check or actual code inspection. If a check was not executed, mark it explicitly as `Not Executed` with the reason.
+2. **Label Evidence Type:** Clearly tag each result as `Live Verified`, `Code Evidence`, or `Manual Verification Required` (e.g., hosting dashboard secret rotation, external pentest).
+3. **Never Leak Secrets:** If a secret or credential is found, report only its file path and line number — never print its value.
+4. **Clear Language:** Explain technical findings plainly and accurately.
 
-- If the evidence is from the code alone, label the result as code evidence, not as a live test, and do not say the data is saved until you have seen it yourself after reloading.
+---
 
-- Record the result with evidence that includes the entry time, the reload time, and where the record exists.
+## Final Report Format & Ready-to-Use Fix Prompt
 
-### 4 A full line by line code review
+### Report Structure
+1. **Executive Summary:** Sensitivity Tier (`Standard` / `High-Stakes`), Readiness Score (`(Passed Checks / Total Checks) × 100`), open & closed finding counts, and automated test posture.
+2. **Findings Ordered by Severity:** `Critical` -> `High` -> `Medium` -> `Low`.
+3. **Prioritized Remediation Plan:** Ordered fix steps plus items requiring manual/external assurance.
 
-- Trace the data flow from input to saving to display in every important path.
+### Per-Finding Format + Fix Prompt Template
 
-- Look for exposed secrets with search patterns for keys, tokens, and passwords in all files.
+For every open finding, include:
+- **Issue:** One clear sentence describing the real impact.
+- **Category:** (e.g., `OWASP A01: Broken Access Control` or `Payment Integrity`).
+- **Severity:** `Critical` | `High` | `Medium` | `Low` + brief rationale.
+- **Evidence & Type:** (`Live Verified` / `Code Evidence`) + `file:line` or HTTP method/status/timestamp.
+- **Numbered Fix Steps** + **Ready-to-Use Fix Prompt**:
 
-- Make sure role checks happen on the server in every API, not in the interface only.
+```text
+Application: [App name or path]
+Issue: [Clear one-sentence description]
+Category & Severity: [OWASP / Sensitive Category — Severity]
+Evidence: [File path & line number, or test method, HTTP status, and timestamp]
 
-- Check the Supabase row policies and record any table open for reading or writing without a restriction.
+Execute in order:
+1. [Exact step 1]
+2. [Exact step 2]
+3. [Add or update an automated test covering this case]
 
-- Check input validation on the server and record any input that reaches the database without validation.
+Verify after fix:
+Re-run the exact same check/test and paste the observed output (HTTP status/test result and timestamp). Do not reply with just "done".
 
-- Do not only search for known words. Read the critical files fully, line by line.
-
-### 5 Re-checking after every fix
-
-- Do not close any finding until a successful re-test passes with the same original method.
-
-- Record the date and time of every finding and every re-check beside it.
-
-- If the re-check fails, leave the finding open and write the reason for the failure with evidence.
-
-- Recalculate the readiness percentage after every batch of fixes, and do not copy an old percentage.
-
-## Format of every finding
-
-- Write the problem in one sentence in simple language, as the ordinary user sees it.
-
-- Write the evidence in one line that includes the method, the response code, the time, and the file name if there is one.
-
-- Set the severity with one word, critical or high or medium or low, with a short reason.
-
-- Write the corrective action in short numbered steps that can be followed without guessing.
-
-- Paste the ready fix prompt under the action, and do not only give a general explanation.
-
-## The ready fix prompt
-
-- Copy the following template for every finding and fill every section from the real evidence, and do not leave any section empty.
-
-- Give the prompt to the model that built the app, not to a new model that does not know the code.
-
-- Ask the model to show the verification result with evidence after the fix, and do not accept the word done without evidence.
-
+Mandatory rules:
+- Do not break working features.
+- Never place secrets or keys in source code or API responses.
+- Ask immediately if a design decision is ambiguous instead of guessing.
 ```
-App
-App name and live link here
-
-Problem
-One sentence in simple language
-
-Evidence
-Method, response code, time, and file
-
-Do in order
-1 First step here
-2 Second step here
-3 Third step here
-
-Check after the fix
-Run the same test again and record the response code and the time
-
-Binding rules
-Do not change anything that works
-Ask instead of inventing
-Do not put any secret in the code
-Hosting dashboard steps happen in the dashboard, not in code
-```
-
-## Strict rules
-
-- Never invent any result. If you did not run the test, write that you did not run it.
-
-- Distinguish clearly between a confirmed live test and a previous test, and write the date of the previous test beside it.
-
-- Do not claim saving or a server that does not exist, and do not show saved data that you did not see yourself.
-
-- Do not show any secret in the report. If a secret appears during the test, write only its place, without its value.
-
-- Write the final report in simple language and explain any technical term with an ordinary word if you have to use it.
-
-- Calculate the readiness percentage by dividing the number of passed checks by the number of all checks, then multiply the result by 100.
-
-- Apply the six integrated solution standards, and do not call an app an integrated solution unless it meets all of them.
-
-### The six integrated solution standards
-
-- Real operation works from first login until the task is complete, without fake data.
-
-- Security blocks access without permission on the server, not in the interface only.
-
-- Data saving holds after reload and on another device.
-
-- Identity and design are fixed on every page and express the app owner.
-
-- Mobile and Arabic work on 390 pixels without horizontal scrolling and with the correct direction.
-
-- Maintenance allows changes without breaking, and has a backup and a rollback method.
-
-## Generic test cases and the facts rule
-
-- Use a demo app at https://your-app.example.com as a generic test case for labour and payroll management.
-
-- Use a demo consulting site at https://your-app.example.com as a test case for a consulting site.
-
-- Use a demo guide closed with an access code at https://your-app.example.com as a test case for a guide closed with an access code.
-
-- Use a demo compliance platform at https://your-app.example.com as a test case for a compliance platform.
-
-- Cite no ready facts and do not invent others. Every fact must come from a new live test you run yourself first.
-
-- Do not record any finding about an app until you run the test on it yourself and write the evidence from that test itself.
-
-- If a robots file exists, record it as it is from the live test and do not assume its content in advance.
-
-- An admin page that returns 200 is not a vulnerability by itself. What matters is the data that appears without login.
-
-- A password visible in the published code must be recorded as a high severity finding, and you must write only its place, without its value.
-
-- Rotating any admin token is never verified from the outside. It is verified only manually from the hosting dashboard.
-
-- Any result about token rotation must be labelled as a manual dashboard check, not a live test.
-
-## The final report
-
-- Start the report with the readiness percentage and the number of open findings and the number of closed findings.
-
-- Order the findings with the most severe first, then give every finding in its full format.
-
-- End the report with a correction plan ordered by priority, and the verification method for every step.
-
-- Deliver the report in simple language, without technical terms.
-
-## Available connectors
-
-- [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for reading repositories and files after the user gives access.
-
-- [Vercel](/opt/hatch/connectors/vercel/CONNECTOR.md) for inspecting deployments and environment settings.
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
-
-## Alternatives for better results
-
-- Ask for repo permission early before starting the audit, so you do not stop in the middle.
-
-- Audit a demo copy before auditing the live copy, so attack tests do not affect real data.
-
-- Re-check after every small fix instead of waiting until everything is fixed at once.
