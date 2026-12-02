@@ -1,7 +1,7 @@
 ---
 name: ai-app-auditor
 description: >-
-  VeriVibe Pro (OWASP & Sensitive Systems Auditor): Comprehensive OWASP (Web & API Top 10) security and operational auditing tool and skill specialized for high-stakes projects (payments, financial/government PII, complex RBAC/multi-tenancy, RLS, automated tests, and 390px RTL mobile UX) before production launch.
+  VeriVibe Pro (OWASP & Sensitive Systems Auditor): Comprehensive OWASP (Web & API Top 10) security and operational auditing tool and skill specialized for high-stakes projects (payments, financial/government PII, complex RBAC/multi-tenancy, RLS, automated tests, and 390px RTL/LTR i18n mobile UX) in Arabic, English, or any language before production launch.
 ---
 
 # VeriVibe Pro — OWASP & Sensitive Systems Pre-Launch Auditor
@@ -32,10 +32,10 @@ This skill combines an **automated static pre-auditor tool** ([scripts/static_au
 When a local codebase is available, run the bundled zero-dependency Python pre-auditor first (where `<SKILL_DIR>` is the installed `ai-app-auditor` skill folder containing `./scripts/static_audit.py`):
 
 ```bash
-python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>"
+python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>" --lang en
 ```
 
-- Pass `--json` for structured JSON output.
+- Pass `--lang ar` for Arabic output, `--lang en` for English output, or `--json` for structured JSON output.
 - The script automatically scans for: committed `.env` files, hardcoded secrets/keys (automatically masked), XSS/SQL/Command injection sinks, disabled TLS verification, permissive CORS/DEBUG flags, client-side token/role storage, missing Supabase RLS or permissive `(true)` policies, webhook/payment tampering heuristics, and automated test/lockfile/CI inventory.
 - **Do not stop at static output:** Use it as a starting map, then conduct line-by-line code review and live verification.
 
@@ -66,10 +66,11 @@ Whenever payments, financial/government PII, or complex permissions are present,
 - **Financial, Government & Sensitive PII:** Data minimization via strict DTOs, encryption in transit and at rest (field-level for high-sensitivity IDs/accounts), read/export audit logs, private storage with short-lived signed URLs, and CSV formula injection protection.
 - **Complex RBAC/ABAC & Multi-Tenancy:** Deny-by-default middleware, deriving `tenant_id`/`org_id` strictly from verified session/token, cross-tenant & role escalation tests, Maker-Checker anti-self-approval, and server-enforced state machines.
 
-### 4. Mobile & RTL (`390px`)
+### 4. Mobile, Localization & Direction (`RTL / LTR & i18n — 390px`)
 - Measure real viewport rendering at `390px` width in a real browser / Playwright and verify zero horizontal overflow (`scrollWidth <= clientWidth`).
 - Measure interactive touch targets and flag any control smaller than `36px` (recommended `44px`).
-- Verify `dir="rtl"`, text wrapping/overlap, numeric alignment, and visual contrast.
+- Verify direction and locale attributes: `dir="rtl"` for RTL languages (Arabic, Hebrew, Persian, Urdu) and `dir="ltr"` for LTR languages (English, French, etc.), accurate `<html lang="...">`, and visual contrast.
+- For multi-language (`i18n`) apps: test switching languages, confirm direction flips automatically, and check for raw translation keys (e.g., `hero.title`), clipped/overlapping text, or broken date/number/currency formatting.
 
 ### 5. Identity, UX & Error Handling
 - Consistent branding, colors, typography, app name, and logo across all pages including auth screens.
@@ -90,7 +91,7 @@ Whenever payments, financial/government PII, or complex permissions are present,
 1. **Zero Fabrication:** Every finding must come from a live check or actual code inspection. If a check was not executed, mark it explicitly as `Not Executed` with the reason.
 2. **Label Evidence Type:** Clearly tag each result as `Live Verified`, `Code Evidence`, or `Manual Verification Required` (e.g., hosting dashboard secret rotation, external pentest).
 3. **Never Leak Secrets:** If a secret or credential is found, report only its file path and line number — never print its value.
-4. **Clear Language:** Explain technical findings plainly and accurately.
+4. **Clear Language:** Deliver the final report in the same language as the user's request (Arabic, English, or any language requested by the user), explaining technical findings plainly and accurately.
 
 ---
 

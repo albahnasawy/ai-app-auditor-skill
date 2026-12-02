@@ -1,8 +1,8 @@
 ---
 name: ai-app-auditor
 description: >-
-  VeriVibe Pro (OWASP & Sensitive Systems Auditor): أداة ومهارة تدقيق أمني وتشغيلي شاملة وفق معايير OWASP (Web & API) متخصصة للمشاريع الحساسة (المدفوعات، البيانات المالية والحكومية، الصلاحيات المعقدة، RLS، الاختبارات الآلية، الموبايل RTL 390px) قبل النشر.
-  Use this skill when the user asks to audit, inspect, security-review, or verify production readiness of any app, website, API, local repository, GitHub repo, or live URL — especially sensitive projects with payments, financial/government PII, or complex RBAC/multi-tenant permissions.
+  VeriVibe Pro (OWASP & Sensitive Systems Auditor): أداة ومهارة تدقيق أمني وتشغيلي شاملة وفق معايير OWASP (Web & API) متخصصة للمشاريع الحساسة (المدفوعات، البيانات المالية والحكومية، الصلاحيات المعقدة، RLS، الاختبارات الآلية، الموبايل وتعدد اللغات RTL/LTR 390px) قبل النشر.
+  Use this skill when the user asks to audit, inspect, security-review, or verify production readiness of any app, website, API, local repository, GitHub repo, or live URL in Arabic, English, or any language — especially sensitive projects with payments, financial/government PII, or complex RBAC/multi-tenant permissions.
 ---
 
 # VeriVibe Pro — مدقق OWASP والأنظمة الحساسة قبل النشر
@@ -33,10 +33,10 @@ description: >-
 عند وجود كود محلي للمشروع، شغّل أولاً سكربت الفحص الاستاتيكي السريع المرفق بالمهارة (حيث `<SKILL_DIR>` هو مسار مجلد المهارة `ai-app-auditor` الذي يحتوي على `./scripts/static_audit.py`):
 
 ```bash
-python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>"
+python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>" --lang ar
 ```
 
-- يمكنك تمرير `--json` للحصول على مخرجات مهيكلة.
+- يمكنك تمرير `--lang en` لإخراج التقرير الاستاتيكي بالإنجليزية، أو `--json` للحصول على مخرجات مهيكلة.
 - يفحص السكربت تلقائياً: ملفات `.env` الملتزمة، الأسرار المكشوفة (مع حجب قيمتها تلقائياً)، حقن XSS/SQL/Command، تعطيل TLS، إعدادات CORS/DEBUG، تخزين التوكنات في المتصفح، نقص سياسات Supabase RLS، مؤشرات Webhooks/المدفوعات، ووجود الاختبارات الآلية وملفات القفل وCI.
 - **لا تتوقف عند الفحص الآلي:** استخدم نتائجه كخريطة انطلاق ثم نفّذ القراءة سطراً بسطر والفحص الحي.
 
@@ -67,10 +67,11 @@ python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>"
 - **البيانات المالية والحكومية (PII):** تقليل البيانات في الاستجابات (DTOs)، تشفير الحقول الحساسة، سجلات تدقيق القراءة والتصدير، حماية الملفات المرفوعة والمصدّرة (Signed URLs، منع Buckets العامة، منع CSV Formula Injection).
 - **الصلاحيات المعقدة وتعدد المستأجرين:** Deny-by-Default، استخلاص `tenant_id` من الجلسة فقط، اختبارات عزل المستأجرين، منع الاعتماد الذاتي (Maker-Checker)، وإنفاذ انتقالات الحالات على السيرفر.
 
-### 4. الموبايل والعربي RTL (`390px`)
+### 4. الموبايل واللغات والاتجاه (`RTL / LTR & i18n — 390px`)
 - قس العرض الحقيقي على شاشة `390px` عبر المتصفح / Playwright وتحقق بالأرقام من عدم وجود تمرير أفقي (`scrollWidth <= clientWidth`).
 - قس أبعاد أزرار اللمس وسجّل أي عنصر تفاعلي أصغر من `36px` (يفضل `44px`).
-- تحقق من اتجاه `dir="rtl"` وسلامة تداخل النصوص العربية والأرقام والتباين البصري.
+- تحقق من الاتجاه والوسوم حسب لغة الواجهة: `dir="rtl"` للغات اليمين-لليسار (العربية وغيرها) و`dir="ltr"` للغات اليسار-لليمين (الإنجليزية وغيرها)، مع دقة وسم `<html lang="...">` والتباين البصري.
+- للتطبيقات متعددة اللغات (`i18n`): اختبر التبديل بين اللغات وتأكد من تبدّل الاتجاه تلقائياً، وعدم ظهور مفاتيح ترجمة خام (مثل `hero.title`) أو نصوص مقصوصة/متداخلة أو تنسيق خاطئ للأرقام والتواريخ والعملات.
 
 ### 5. الهوية والتصميم وتجربة الأخطاء
 - تناسق الألوان والخطوط والشعار واسم التطبيق في جميع الصفحات بما فيها شاشة الدخول.
@@ -91,7 +92,7 @@ python "<SKILL_DIR>/scripts/static_audit.py" "<PROJECT_PATH>"
 1. **لا تخترع دليلاً:** كل نتيجة يجب أن تستند إلى فحص حي أو قراءة فعلية للكود؛ وإن لم يُنفذ الفحص اكتب بوضوح `لم يُنفذ` وسببه.
 2. **ميّز نوع الدليل بوضوح:** صنّف كل بند كـ `فحص حي مؤكد` أو `دليل كود` أو `تحقق يدوي مطلوب` (مثل تدوير المفاتيح في لوحة الاستضافة أو اختبار الاختراق المستقل).
 3. **حماية الأسرار:** لا تطبع أي قيمة سر أو كلمة مرور أو توكن في التقرير؛ اذكر اسم الملف ورقم السطر فقط.
-4. **اللغة:** قدّم التقرير النهائي بلغة عربية واضحة ومباشرة مع شرح أي مصطلح تقني بجملة مبسطة.
+4. **اللغة:** قدّم التقرير النهائي بنفس لغة طلب المستخدم (العربية، الإنجليزية، أو أي لغة يطلبها) بأسلوب واضح ومباشر مع شرح أي مصطلح تقني بجملة مبسطة.
 
 ---
 

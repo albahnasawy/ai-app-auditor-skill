@@ -34,7 +34,7 @@
 1. **التشغيل الحقيقي وحفظ البيانات الحي** (اختبار فعلي وإعادة تحميل عبر المتصفح/Playwright).
 2. **الأمان الشامل وفق OWASP Web & API Top 10** (التحقق من الصلاحيات، التشفير، الحقن، الجلسات/JWT، رؤوس الأمان، SSRF، وRLS).
 3. **تدقيق المشاريع الحساسة (`High-Stakes`)** (المدفوعات والـ Webhooks وIdempotency، حماية PII والملفات، عزل المستأجرين وMaker-Checker).
-4. **الموبايل والعربي RTL (`390px`)** (قياس التمرير الأفقي وأبعاد أزرار اللمس).
+4. **الموبايل واللغات والاتجاه (`RTL / LTR & i18n — 390px`)** (قياس التمرير الأفقي، أبعاد أزرار اللمس، وسلامة العربية والإنجليزية وأي لغة أو تطبيق متعدد اللغات).
 5. **الهوية والتصميم وتجربة الأخطاء** (وضوح الأخطاء دون تسريب Stack Traces).
 6. **الاختبارات الآلية وسلسلة التوريد والصيانة** (`Unit` / `Integration` / `E2E`، فحص الاعتماديات، النسخ الاحتياطي والتراجع).
 7. **إعادة الفحص الإلزامية بعد كل إصلاح** (عدم إغلاق أي نتيجة إلا بالدليل وإعادة حساب نسبة الجاهزية).
@@ -49,8 +49,11 @@ git clone https://github.com/albahnasawy/ai-app-auditor-skill.git ~/.gemini/conf
 
 #### 2. تشغيل أداة الفحص الاستاتيكي مباشرة (اختياري)
 ```bash
-python scripts/static_audit.py /path/to/your/project
-# أو بصيغة JSON:
+# بالعربية (الافتراضي):
+python scripts/static_audit.py /path/to/your/project --lang ar
+# بالإنجليزية:
+python scripts/static_audit.py /path/to/your/project --lang en
+# بصيغة JSON:
 python scripts/static_audit.py /path/to/your/project --json
 ```
 
@@ -71,7 +74,7 @@ python scripts/static_audit.py /path/to/your/project --json
 
 ### Repository Structure
 - [`SKILL.md`](./SKILL.md) / [`SKILL.en.md`](./SKILL.en.md) — Core skill instructions (Arabic & English) with Antigravity YAML frontmatter.
-- [`scripts/static_audit.py`](./scripts/static_audit.py) — Zero-dependency Python 3 static pre-auditor (secrets with automatic masking, OWASP injection sinks, TLS/CORS misconfigurations, client storage flags, SQL/Supabase RLS gaps, payment/webhook tampering heuristics, and test/lockfile/CI inventory).
+- [`scripts/static_audit.py`](./scripts/static_audit.py) — Zero-dependency Python 3 static pre-auditor with `--lang ar|en` support (secrets with automatic masking, OWASP injection sinks, TLS/CORS misconfigurations, client storage flags, SQL/Supabase RLS gaps, payment/webhook tampering heuristics, and test/lockfile/CI inventory).
 - [`references/owasp-checklist.md`](./references/owasp-checklist.md) — Actionable OWASP Web & API Top 10, BaaS rules, and safe live probing guidelines.
 - [`references/sensitive-systems-checklist.md`](./references/sensitive-systems-checklist.md) — Deep-audit playbook for Payments/FinTech, Government/Financial PII, Complex RBAC/Multi-Tenancy, and Automated Testing gates.
 
@@ -81,7 +84,7 @@ git clone https://github.com/albahnasawy/ai-app-auditor-skill.git ~/.gemini/conf
 ```
 Run standalone static scan:
 ```bash
-python ~/.gemini/config/skills/ai-app-auditor/scripts/static_audit.py /path/to/project
+python ~/.gemini/config/skills/ai-app-auditor/scripts/static_audit.py /path/to/project --lang en
 ```
-Or ask your coding agent in any workspace:
-- `Run ai-app-auditor (High-Stakes mode) on this project and audit payments, RBAC, OWASP Top 10, and automated test coverage.`
+Or ask your coding agent in any workspace (in English, Arabic, or any language):
+- `Run ai-app-auditor (High-Stakes mode) on this project and audit payments, RBAC, OWASP Top 10, i18n/RTL-LTR at 390px, and automated test coverage.`
