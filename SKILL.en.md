@@ -59,6 +59,7 @@ Review and verify against [references/owasp-checklist.md](./references/owasp-che
 - **A09/A10 Logging & SSRF:** Audit logs free of secrets/PII, SSRF URL allowlisting/private-IP blocking.
 - **Database & BaaS Rules:** Supabase RLS enabled without open `USING (true)` on private tables; Firestore rules enforcing ownership and field schemas.
 - **Safe Live Probing (`curl`):** Read public frontend bundles or API docs first to construct valid payloads; run non-destructive probes only; cap brute-force checks at **3 failed attempts**. Note that an empty login page returning `200 OK` without protected data is not a vulnerability.
+- **SPA / Next.js Note:** Do not rely on initial prerendered HTML alone to conclude that persistence is missing or that `/admin` lacks a password input; inspect `CSP connect-src` headers and published JavaScript bundles before reporting a high-severity finding.
 
 ### 3. Sensitive Systems Deep Audit (Mandatory for `High-Stakes` Tier)
 Whenever payments, financial/government PII, or complex permissions are present, execute [references/sensitive-systems-checklist.md](./references/sensitive-systems-checklist.md):
@@ -98,7 +99,7 @@ Whenever payments, financial/government PII, or complex permissions are present,
 ## Final Report Format & Ready-to-Use Fix Prompt
 
 ### Report Structure
-1. **Executive Summary:** Sensitivity Tier (`Standard` / `High-Stakes`), Readiness Score (`(Passed Checks / Total Checks) × 100`), open & closed finding counts, and automated test posture.
+1. **Executive Summary:** Sensitivity Tier (`Standard` / `High-Stakes`), Readiness Score (`(Passed Checks / Total Executed Checks) × 100` — do not deflate the score with unverified manual checklist items), open & closed finding counts, and automated test posture.
 2. **Findings Ordered by Severity:** `Critical` -> `High` -> `Medium` -> `Low`.
 3. **Prioritized Remediation Plan:** Ordered fix steps plus items requiring manual/external assurance.
 

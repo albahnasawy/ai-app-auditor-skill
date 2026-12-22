@@ -212,6 +212,15 @@ RULES: list[RuleDef] = [
         exts={".py", ".env"},
     ),
     RuleDef(
+        "CFG-CSP-WEAK",
+        "medium",
+        "OWASP A05: Weak CSP Directive",
+        re.compile(r"""script-src[^;\n]*['"]unsafe-eval['"]"""),
+        "توجيه Content-Security-Policy يسمح بـ 'unsafe-eval' داخل script-src؛ قيّده لبيئة التطوير فقط إن أمكن.",
+        "Content-Security-Policy allows 'unsafe-eval' in script-src; restrict to development only if possible.",
+        exts=CODE_EXTS | {".json", ".toml", ".yaml", ".yml"},
+    ),
+    RuleDef(
         "AUTH-CLIENT-STORAGE",
         "medium",
         "OWASP A07 / A01: Client Storage",
@@ -272,6 +281,22 @@ def check_sql_rls(content: str, rel: str, lang: str, findings: list[Finding]) ->
                     lang,
                     "ملف SQL ينشئ جداول بدون تفعيل Row Level Security (ENABLE ROW LEVEL SECURITY).",
                     "SQL migration creates table(s) without ENABLE ROW LEVEL SECURITY.",
+                ),
+            )
+        )
+    if re.search(r"(?i)\bCREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\b", content) and "SEARCH_PATH" not in upper:
+        findings.append(
+            Finding(
+                severity_key="low",
+                severity=sev_map["low"],
+                owasp="OWASP A05 / Supabase Security Advisor",
+                rule="DB-FUNC-SEARCH-PATH",
+                file=rel,
+                line=1,
+                message=t(
+                    lang,
+                    "دالة SQL لا تحدد search_path (يُنصح بإضافة SET search_path = public).",
+                    "SQL function does not pin search_path (recommended: SET search_path = public).",
                 ),
             )
         )
@@ -338,6 +363,39 @@ def check_sensitive_heuristics(fpath: Path, content: str, rel: str, lang: str, f
                         snippet=mask_line(line, False),
                     )
                 )
+
+    if (
+        fpath.suffix.lower() in CODE_EXTS
+        and any(k in lower_rel for k in ("/api/", "/routes/", "route.ts", "route.js"))
+        and "supabase_service_role_key" in lower_content
+    ):
+        auth_hints = (
+            "getuser(",
+            "authorize(",
+            "requireauth",
+            "requireauthenticateduser",
+            "isauthenticated",
+            "cron_secret",
+            "x-certificate-admin-token",
+            "authorization",
+            "getserversession",
+        )
+        if not any(h in lower_content for h in auth_hints):
+            findings.append(
+                Finding(
+                    severity_key="high",
+                    severity=sev_map["high"],
+                    owasp="OWASP A01: Broken Access Control",
+                    rule="AUTH-SERVICE-ROLE-NO-GUARD",
+                    file=rel,
+                    line=1,
+                    message=t(
+                        lang,
+                        "مسار API يستخدم SUPABASE_SERVICE_ROLE_KEY (يتجاوز RLS) بدون مؤشر واضح للمصادقة — تحقق فوراً من حماية المسار.",
+                        "API route uses SUPABASE_SERVICE_ROLE_KEY (bypasses RLS) without clear auth checks — verify route protection immediately.",
+                    ),
+                )
+            )
 
 
 def scan_project(root: Path, lang: str) -> dict:
